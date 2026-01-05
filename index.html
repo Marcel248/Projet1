@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio WebSite</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Marcel</a>
+
+        <nav id="navbar">
+            <a href="#" class="active">Home</a> <!-- Ajout de classe active -->
+            <a href="#services">Services</a> <!-- Correction orthographique -->
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        
+        <!-- Menu burger pour mobile -->
+        <div class="menu-toggle" id="menuToggle">
+            <i class='bx bx-menu'></i>
+        </div>
+    </header>
+    
+    <section class="home">
+        <div class="home-content">
+            <h1>Yo moi c'est <span>Marcel</span></h1>
+            <h3 class="typing_text">Je suis <span></span></h3>
+            <p>Développeur de site web depuis quelques mois <br>
+            Je fais actuellement mes débuts en codant différents types de pages web <br> <!-- Correction : "Je fais" au lieu de "Je vais" -->
+            grâce à des sources comme TikTok et YouTube </p>
+            <div class="social_icon">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="#contact" class="btn">Hire me</a>
+        </div>
+        <div class="home-img">
+            <img src="OIP (1).webp" alt="Photo de Marcel">
+        </div>
+    </section>
+
+    <script>
+        // Script pour le menu mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none; 
+    border: none;
+    outline: none;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+html{
+    font-size: 62.5%; /* Correction : 62.5% pour 1rem = 10px */
+    scroll-behavior: smooth; /* Ajout pour défilement fluide */
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden; /* Changement de hidden à auto/x-hidden */
+    background-color: black;
+    color: white;
+}
+
+header{
+    margin-top: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background-color: transparent;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3)); /* Correction de la valeur */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo{
+    font-size: 3rem;
+    color: red;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.logo:hover{
+    transform: scale(1.1);
+}
+
+nav{
+    display: flex;
+    align-items: center;
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: white;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+    position: relative;
+}
+
+nav a:hover,
+nav a.active{ /* Ajout pour l'état actif */
+    color: red;
+    border-bottom: 3px solid red;
+}
+
+/* Menu burger pour mobile */
+.menu-toggle{
+    display: none;
+    font-size: 3rem;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 995px){
+    .menu-toggle{
+        display: block;
+    }
+    
+    nav{
+        position: absolute;
+        display: none;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        border-top: 3px solid red;
+        flex-direction: column;
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    nav.active{
+        display: flex;
+    }
+    
+    nav a{
+        display: block;
+        margin: 1.5rem 0;
+        font-size: 2rem;
+        padding: 1rem;
+        border-bottom: 2px solid transparent;
+    }
+    
+    nav a:hover,
+    nav a.active{
+        background-color: rgba(255, 0, 0, 0.1);
+        border-radius: 0.5rem;
+        border-bottom: 2px solid red;
+    }
+}
+
+section{
+    min-height: 100vh;
+    padding: 10rem 9% 5rem; /* Ajustement du padding pour le header fixe */
+    display: flex;
+    align-items: center;
+}
+
+.home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    background-color: black;
+    width: 100%;
+}
+
+.home .home-content h1{
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 2rem;
+}
+
+span{
+    color: red;
+}
+
+.home-content h3{
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.home-content p{
+    font-size: 1.7rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+.home-img{
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.home-img img{
+    width: 32rem; /* Changement de vh à rem pour plus de contrôle */
+    height: 32rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 25px red;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border: 3px solid red;
+}
+
+.home-img img:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 35px red;
+}
+
+.social_icon{
+    display: flex;
+    gap: 1.5rem;
+    margin: 3rem 0;
+}
+
+.social_icon a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 5rem;
+    height: 5rem;
+    background-color: transparent;
+    border: 0.2rem solid red;
+    font-size: 2.2rem;
+    border-radius: 50%;
+    transition: 0.3s ease;
+    color: white;
+}
+
+.social_icon a:hover{
+    color: black;
+    transform: scale(1.2) translateY(-5px);
+    background-color: red;
+    box-shadow: 0 0 25px red;
+}
+
+.btn{
+    display: inline-block;
+    padding: 1.5rem 3rem;
+    background-color: black;
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: red;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    border: 2px solid red;
+    transition: 0.3s ease;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn:hover{
+    transform: scale(1.05);
+    background-color: red;
+    color: black;
+    box-shadow: 0 0 25px red;
+    letter-spacing: 0.2rem;
+}
+
+.typing_text{
+    font-size: 3.4rem;
+    font-weight: 600;
+    min-width: 280px;
+    height: 6rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.typing_text span{
+    position: relative;
+    color: red;
+}
+
+.typing_text span::before{
+    content: "Software Developer";
+    color: red;
+    animation: words 20s infinite;
+}
+
+.typing_text span::after{
+    content: "";
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    border-left: 3px solid red; /* Changement de black à red */
+    right: -8px;
+    animation: cursor 0.8s infinite;
+}
+
+@keyframes cursor{
+    to{
+        border-left: 3px solid transparent;
+    }
+}
+
+@keyframes words{
+    0%, 20%{
+        content: "Web Developer";
+    }
+    21%, 40%{
+        content: "Software Developer";
+    }
+    41%, 60%{
+        content: "Web Designer";
+    }
+    61%, 80%{
+        content: "Full Stack Developer";
+    }
+    81%, 100%{
+        content: "Otaku";
+    }
+}
+
+@media (max-width: 1000px){
+    .home{
+        gap: 4rem;
+        padding: 2rem;
+    }
+    
+    .home .home-content h1{
+        font-size: 5rem;
+    }
+    
+    .home-content h3{
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px){
+    .home{
+        flex-direction: column-reverse; /* Image en premier sur mobile */
+        text-align: center;
+        gap: 3rem;
+        padding: 5rem 2rem;
+    }
+    
+    .home .home-content h1{
+        font-size: 4rem;
+    }
+    
+    .home-content h3{
+        font-size: 2.5rem;
+    }
+    
+    .home-img img{
+        width: 25rem;
+        height: 25rem;
+    }
+    
+    .typing_text{
+        font-size: 2.8rem;
+        height: 5rem;
+        justify-content: center;
+    }
+    
+    .social_icon{
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px){
+    .home .home-content h1{
+        font-size: 3.5rem;
+    }
+    
+    .home-content h3{
+        font-size: 2.2rem;
+    }
+    
+    .home-img img{
+        width: 20rem;
+        height: 20rem;
+    }
+    
+    .typing_text{
+        font-size: 2.2rem;
+    }
+}
